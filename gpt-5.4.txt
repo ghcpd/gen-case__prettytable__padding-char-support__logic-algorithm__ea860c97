@@ -1,0 +1,2095 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `3d471b89-429a-438e-9a8e-668f19cbc1f3`  
+> - **Started:** 4/23/2026, 1:51:08 AM  
+> - **Duration:** 1m 26s  
+> - **Exported:** 4/23/2026, 1:52:35 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_e070929d.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e070929d.txt.**
+
+/tmp/prompt_e070929d.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo  (read & edit files here)
+8. - Docker container: bugbash-f6a6f141  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Table columns shifted right after upgrading to latest version
+12. 
+13. Hi, I just upgraded prettytable and noticed that tables using the PLAIN_COLUMNS style look different now. The data columns seem to have picked up extra whitespace on the left side that wasn't there before.
+14. 
+15. I'm generating reports that get embedded into automated emails, and the layout is now slightly off compared to what it used to be. The columns are shifted to the right by what looks like one character each. My report-parsing scripts that rely on specific column positions are now breaking because everything is offset.
+16. 
+17. I tried downgrading back to the previous version and the output goes back to normal, so it's definitely something that changed in the new release.
+18. 
+19. I haven't changed any of my code - I just create a table, set it to the plain columns style, add some rows, and print it. Nothing fancy.
+20. 
+21. I wonder if maybe a dependency update changed how character widths are calculated? Or maybe there was some change to the default spacing configuration? I'm running Python 3.11 on Ubuntu 22.04 if that matters.
+22. 
+23. This is kind of a blocker for me since our downstream tooling expects a specific layout for the plain-columns format. Would appreciate any pointers on what might have changed.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-f6a6f141 bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-f6a6f141 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-f6a6f141 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/case_metadata.json.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/case_metadata.json
+
+```
+File too large to read at once (42.2 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue context; next I’m tracing where `PLAIN_COLUMNS` spacing is defined and how padding is applied so I can patch the regression at the source.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e070929d.txt.**
+
+/tmp/prompt_e070929d.txt (lines 1-160)
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo  (read & edit files here)
+8. - Docker container: bugbash-f6a6f141  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Table columns shifted right after upgrading to latest version
+12. 
+13. Hi, I just upgraded prettytable and noticed that tables using the PLAIN_COLUMNS style look different now. The data columns seem to have picked up extra whitespace on the left side that wasn't there before.
+14. 
+15. I'm generating reports that get embedded into automated emails, and the layout is now slightly off compared to what it used to be. The columns are shifted to the right by what looks like one character each. My report-parsing scripts that rely on specific column positions are now breaking because everything is offset.
+16. 
+17. I tried downgrading back to the previous version and the output goes back to normal, so it's definitely something that changed in the new release.
+18. 
+19. I haven't changed any of my code - I just create a table, set it to the plain columns style, add some rows, and print it. Nothing fancy.
+20. 
+21. I wonder if maybe a dependency update changed how character widths are calculated? Or maybe there was some change to the default spacing configuration? I'm running Python 3.11 on Ubuntu 22.04 if that matters.
+22. 
+23. This is kind of a blocker for me since our downstream tooling expects a specific layout for the plain-columns format. Would appreciate any pointers on what might have changed.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-f6a6f141 bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-f6a6f141 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-f6a6f141 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "PLAIN_COLUMNS|padding|left_padding|right_padding|set_style|DEFAULT",
+  "path": "/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (22.0 KB). Saved to: /tmp/copilot-tool-output-1776909080396-g1csdc.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__main__.py:29:        table.set_style(style)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__init__.py:8:    _DEPRECATED_DEFAULT,
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__init__.py:16:    _DEPRECATED_PLAIN_COLUMNS,
+/tm
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo
+
+```
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/_version.py
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/colortable.py
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__main__.py
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__init__.py
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. # Copyright (c) 2009-2014, Luke Maurits <luke@maurits.id.au>
+2. # All rights reserved.
+3. # With contributions from:
+4. #  * Chris Clark
+5. #  * Klein Stephane
+6. #  * John Filleau
+7. #  * Vladimir Vrzić
+8. #
+9. # Redistribution and use in source and binary forms, with or without
+10. # modification, are permitted provided that the following conditions are met:
+11. #
+12. # * Redistributions of source code must retain the above copyright notice,
+13. #   this list of conditions and the following disclaimer.
+14. # * Redistributions in binary form must reproduce the above copyright notice,
+15. #   this list of conditions and the following disclaimer in the documentation
+16. #   and/or other materials provided with the distribution.
+17. # * The name of the author may not be used to endorse or promote products
+18. #   derived from this software without specific prior written permission.
+19. #
+20. # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+21. # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+22. # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+23. # ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+24. # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+25. # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+26. # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+27. # INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+28. # CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+29. # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+30. # POSSIBILITY OF SUCH DAMAGE.
+31. 
+32. from __future__ import annotations
+33. 
+34. import io
+35. from enum import IntEnum
+36. from functools import lru_cache
+37. from typing import Any, Literal, TypedDict, cast
+38. 
+39. TYPE_CHECKING = False
+40. if TYPE_CHECKING:
+41.     from collections.abc import Callable, Mapping, Sequence
+42.     from typing import Final, TypeAlias
+43. 
+44.     from _typeshed import SupportsRichComparison
+45.     from typing_extensions import Self
+46. 
+47. 
+48. class HRuleStyle(IntEnum):
+49.     FRAME = 0
+50.     ALL = 1
+51.     NONE = 2
+52.     HEADER = 3
+53. 
+54. 
+55. class VRuleStyle(IntEnum):
+56.     FRAME = 0
+57.     ALL = 1
+58.     NONE = 2
+59. 
+60. 
+61. class TableStyle(IntEnum):
+62.     DEFAULT = 10
+63.     MSWORD_FRIENDLY = 11
+64.     PLAIN_COLUMNS = 12
+65.     MARKDOWN = 13
+66.     ORGMODE = 14
+67.     DOUBLE_BORDER = 15
+68.     SINGLE_BORDER = 16
+69.     RST = 17
+70.     RANDOM = 20
+71. 
+72. 
+73. # keep for backwards compatibility
+74. _DEPRECATED_FRAME: Final = 0
+75. _DEPRECATED_ALL: Final = 1
+76. _DEPRECATED_NONE: Final = 2
+77. _DEPRECATED_HEADER: Final = 3
+78. _DEPRECATED_DEFAULT: Final = TableStyle.DEFAULT
+79. _DEPRECATED_MSWORD_FRIENDLY: Final = TableStyle.MSWORD_FRIENDLY
+80. _DEPRECATED_PLAIN_COLUMNS: Final = TableStyle.PLAIN_COLUMNS
+81. _DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+82. _DEPRECATED_ORGMODE: Final = TableStyle.ORGMODE
+83. _DEPRECATED_DOUBLE_BORDER: Final = TableStyle.DOUBLE_BORDER
+84. _DEPRECATED_SINGLE_BORDER: Final = TableStyle.SINGLE_BORDER
+85. _DEPRECATED_RANDOM: Final = TableStyle.RANDOM
+86. # --------------------------------
+87. 
+88. BASE_ALIGN_VALUE: Final = "base_align_value"
+89. 
+90. RowType: TypeAlias = list[Any]
+91. AlignType: TypeAlias = Literal["l", "c", "r"]
+92. TitleAlignType: TypeAlias = Literal["l", "c", "r"]
+93. VAlignType: TypeAlias = Literal["t", "m", "b"]
+94. HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+95. 
+96. 
+97. class ObservableDict(dict[str, Any]):
+98.     """A dictionary that notifies a callback when items are set or changed.
+99. 
+100.     This dictionary subclass allows setting a callback function that will be
+101.     invoked whenever an item is set or its value changes. This is used to
+102.     maintain consistency between related format dictionaries.
+103.     """
+104. 
+105.     def __init__(self, *args, **kwargs):
+106.         """Initialize the observable dictionary.
+107. 
+108.         Arguments:
+109.             *args: Positional arguments passed to dict.__init__
+110.             **kwargs: Keyword arguments passed to dict.__init__
+111.         """
+112.         super().__init__(*args, **kwargs)
+113.         self.callback = None
+114. 
+115.     def __setitem__(self, key: str, value: Any):
+116.         """Set an item and trigger callback if value changed.
+117. 
+118.         Sets the item in the dictionary and calls the callback function
+119.         (if set) with the key, old value, and new value when the value
+120.         actually changes.
+121. 
+122.         Arguments:
+123.             key: The dictionary key
+124.             value: The new value to set
+125.         """
+126.         old_value = self.get(key)
+127.         if self.callback is not None and old_value != value:
+128.             self.callback(key, old_value, value)
+129.         super().__setitem__(key, value)
+130. 
+131. 
+132. class OptionsType(TypedDict):
+133.     title: str | None
+134.     start: int
+135.     end: int | None
+136.     fields: Sequence[str | None] | None
+137.     header: bool
+138.     use_header_width: bool
+139.     border: bool
+140.     preserve_internal_border: bool
+141.     sortby: str | None
+142.     reversesort: bool
+143.     sort_key: Callable[[RowType], SupportsRichComparison]
+144.     row_filter: Callable[[RowType], bool]
+145.     attributes: dict[str, str]
+146.     format: bool
+147.     hrules: HRuleStyle
+148.     vrules: VRuleStyle
+149.     int_format: str | dict[str, str] | None
+150.     float_format: str | dict[str, str] | None
+151.     custom_format: (
+152.         Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None
+153.     )
+154.     min_table_width: int | None
+155.     max_table_width: int | None
+156.     padding_width: int
+157.     left_padding_width: int | None
+158.     right_padding_width: int | None
+159.     vertical_char: str
+160.     horizontal_char: str
+161.     horizontal_align_char: str
+162.     header_horizontal_char: str | None
+163.     junction_char: str
+164.     header_style: HeaderStyleType
+165.     xhtml: bool
+166.     print_empty: bool
+167.     oldsortslice: bool
+168.     top_junction_char: str
+169.     bottom_junction_char: str
+170.     right_junction_char: str
+171.     left_junction_char: str
+172.     top_right_junction_char: str
+173.     top_left_junction_char: str
+174.     bottom_right_junction_char: str
+175.     bottom_left_junction_char: str
+176.     align: dict[str, AlignType]
+177.     valign: dict[str, VAlignType]
+178.     min_width: int | dict[str, int] | None
+179.     max_width: int | dict[str, int] | None
+180.     none_format: str | dict[str, str | None] | None
+181.     escape_header: bool
+182.     escape_data: bool
+183.     break_on_hyphens: bool
+184.     title_align: TitleAlignType
+185.     padding_char: str
+186. 
+187. 
+188. @lru_cache
+189. def _get_size(text: str) -> tuple[int, int]:
+190.     lines = text.split("\n")
+191.     height = len(lines)
+192.     width = max(_str_block_width(line) for line in lines)
+193.     return width, height
+194. 
+195. 
+196. class PrettyTable:
+197.     _xhtml: bool
+198.     _align: dict[str, AlignType]
+199.     _valign: dict[str, VAlignType]
+200.     _min_width: dict[str, int]
+201.     _max_width: dict[str, int]
+202.     _min_table_width: int | None
+203.     _max_table_width: int | None
+204.     _fields: Sequence[str | None] | None
+205.     _title: str | None
+206.     _start: int
+207.     _end: int | None
+208.     _sortby: str | None
+209.     _reversesort: bool
+210.     _sort_key: Callable[[RowType], SupportsRichComparison]
+211.     _row_filter: Callable[[RowType], bool]
+212.     _header: bool
+213.     _use_header_width: bool
+214.     _header_style: HeaderStyleType
+215.     _border: bool
+216.     _preserve_internal_border: bool
+217.     _hrules: HRuleStyle
+218.     _vrules: VRuleStyle
+219.     _int_format: dict[str, str]
+220.     _float_format: dict[str, str]
+221.     _custom_format: dict[str, Callable[[str, Any], str]]
+222.     _padding_width: int
+223.     _left_padding_width: int | None
+224.     _right_padding_width: int | None
+225.     _vertical_char: str
+226.     _horizontal_char: str
+227.     _horizontal_align_char: str | None
+228.     _header_horizontal_char: str | None
+229.     _junction_char: str
+230.     _top_junction_char: str | None
+231.     _bottom_junction_char: str | None
+232.     _right_junction_char: str | None
+233.     _left_junction_char: str | None
+234.     _top_right_junction_char: str | None
+235.     _top_left_junction_char: str | None
+236.     _bottom_right_junction_char: str | None
+237.     _bottom_left_junction_char: str | None
+238.     _format: bool
+239.     _print_empty: bool
+240.     _oldsortslice: bool
+241.     _attributes: dict[str, str]
+242.     _escape_header: bool
+243.     _escape_data: bool
+244.     _style: TableStyle | None
+245.     orgmode: bool
+246.     _widths: list[int]
+247.     _hrule: str
+248.     _break_on_hyphens: bool
+249.     _title_align: TitleAlignType
+250.     _padding_char: str
+251. 
+252.     def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+253.         """Return a new PrettyTable instance
+254. 
+255.         Arguments:
+256. 
+257.         encoding - Unicode encoding scheme used to decode any encoded input
+258.         title - optional table title
+259.         field_names - list or tuple of field names
+260.         fields - list or tuple of field names to include in displays
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "PLAIN_COLUMNS|_DEPRECATED_PLAIN_COLUMNS|left_padding_width|right_padding_width|padding_width|set_style|class TableStyle|enum",
+  "path": "/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 3,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>88 lines</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:35:from enum import IntEnum
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:61:class TableStyle(IntEnum):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:64:    PLAIN_COLUMNS = 12
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:80:_DEPRECATED_PLAIN_COLUMNS: Final = TableStyle.PLAIN_COLUMNS
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:156:    padding_width: int
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:157:    left_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:158:    right_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:222:    _padding_width: int
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:223:    _left_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:224:    _right_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:281:        padding_width - number of spaces on either side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:283:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:284:        right_padding_width - number of spaces on right hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:342:            "padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:343:            "left_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:344:            "right_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:459:        if kwargs["padding_width"] is None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:460:            self._padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:462:            self._padding_width = kwargs["padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:463:        self._left_padding_width = kwargs["left_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:464:        self._right_padding_width = kwargs["right_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:586:            "padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:587:            "left_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:588:            "right_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1374:    def padding_width(self) -> int:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1379:        padding_width - number of spaces, must be a positive integer"""
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1380:        return self._padding_width
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1382:    @padding_width.setter
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1383:    def padding_width(self, val: int) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1384:        self._validate_option("padding_width", val)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1385:        self._padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1388:    def left_padding_width(self) -> int | None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1394:        return self._left_padding_width
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1396:    @left_padding_width.setter
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1397:    def left_padding_width(self, val: int) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1398:        self._validate_option("left_padding_width", val)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1399:        self._left_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1402:    def right_padding_width(self) -> int | None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1408:        return self._right_padding_width
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1410:    @right_padding_width.setter
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1411:    def right_padding_width(self, val: int) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1412:        self._validate_option("right_padding_width", val)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1413:        self._right_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1753:    def set_style(self, style: TableStyle) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1758:        elif style == TableStyle.PLAIN_COLUMNS:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1783:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1784:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1785:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1794:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1795:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1796:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1808:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1809:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1810:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1829:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1830:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1831:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1837:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1838:        self.left_padding_width = 0
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1839:        self.right_padding_width = 8
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1875:        self.left_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1876:        self.right_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1986:        for i, row in enumerate(self._rows):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2080:        per_col_padding = sum(self._get_padding_widths(options))
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2081:        for index, fieldname in enumerate(self.field_names):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2095:            for index, value in enumerate(row):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2122:        per_col_padding = sum(self._get_padding_widths(options))
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2167:    def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2168:        if options["left_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2169:            lpad = options["left_padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2171:            lpad = options["padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2172:        if options["right_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2173:            rpad = options["right_padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2175:            rpad = options["padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2259:        padding_width - number of spaces on either side of column data (only used if
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2261:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2262:        right_padding_width - number of spaces on right hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2367:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2418:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2433:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2539:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2565:            for y, line in enumerate(lines):
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2731:        padding_width - number of spaces on either side of column data (only used if
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2733:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2734:        right_padding_width - number of spaces on right hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2820:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:3364:            "use the 'HRuleStyle' and 'VRuleStyle' enums instead"
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:3367:        msg = f"the '{name}' constant is deprecated, use the 'TableStyle' enum instead"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__init__.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/__init__.py
+
+<details>
+<summary>67 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. from typing import Any
+4. 
+5. from ._version import __version__
+6. from .prettytable import (  # noqa: F401
+7.     _DEPRECATED_ALL,
+8.     _DEPRECATED_DEFAULT,
+9.     _DEPRECATED_DOUBLE_BORDER,
+10.     _DEPRECATED_FRAME,
+11.     _DEPRECATED_HEADER,
+12.     _DEPRECATED_MARKDOWN,
+13.     _DEPRECATED_MSWORD_FRIENDLY,
+14.     _DEPRECATED_NONE,
+15.     _DEPRECATED_ORGMODE,
+16.     _DEPRECATED_PLAIN_COLUMNS,
+17.     _DEPRECATED_RANDOM,
+18.     _DEPRECATED_SINGLE_BORDER,
+19.     HRuleStyle,
+20.     PrettyTable,
+21.     RowType,
+22.     TableHandler,
+23.     TableStyle,
+24.     TitleAlignType,
+25.     VRuleStyle,
+26.     _warn_deprecation,
+27.     from_csv,
+28.     from_db_cursor,
+29.     from_html,
+30.     from_html_one,
+31.     from_json,
+32.     from_mediawiki,
+33. )
+34. 
+35. __all__ = [
+36.     "ALL",
+37.     "DEFAULT",
+38.     "DOUBLE_BORDER",
+39.     "FRAME",
+40.     "HEADER",
+41.     "MARKDOWN",
+42.     "MSWORD_FRIENDLY",
+43.     "NONE",
+44.     "ORGMODE",
+45.     "PLAIN_COLUMNS",
+46.     "RANDOM",
+47.     "SINGLE_BORDER",
+48.     "HRuleStyle",
+49.     "PrettyTable",
+50.     "RowType",
+51.     "TableHandler",
+52.     "TableStyle",
+53.     "TitleAlignType",
+54.     "VRuleStyle",
+55.     "__version__",
+56.     "from_csv",
+57.     "from_db_cursor",
+58.     "from_html",
+59.     "from_html_one",
+60.     "from_json",
+61.     "from_mediawiki",
+62. ]
+63. 
+64. 
+65. def __getattr__(name: str) -> Any:
+66.     return _warn_deprecation(name, module_globals=globals())
+67.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### 💬 Copilot
+
+I found a likely culprit: `PLAIN_COLUMNS` explicitly sets `left_padding_width = 0`, but the padding resolver treats `0` as “unset” and falls back to the default one-space padding. I’m reading the nearby code to patch that without changing other styles.
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 430-490)
+
+<details>
+<summary>61 lines</summary>
+
+```
+430.             self._border = True
+431.         if kwargs["preserve_internal_border"] in (True, False):
+432.             self._preserve_internal_border = kwargs["preserve_internal_border"]
+433.         else:
+434.             self._preserve_internal_border = False
+435.         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+436.         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
+437. 
+438.         self._sortby = kwargs["sortby"] or None
+439.         if kwargs["reversesort"] in (True, False):
+440.             self._reversesort = kwargs["reversesort"]
+441.         else:
+442.             self._reversesort = False
+443.         self._sort_key = kwargs["sort_key"] or (lambda x: x)
+444.         self._row_filter = kwargs["row_filter"] or (lambda x: True)
+445. 
+446.         if kwargs["escape_data"] in (True, False):
+447.             self._escape_data = kwargs["escape_data"]
+448.         else:
+449.             self._escape_data = True
+450.         if kwargs["escape_header"] in (True, False):
+451.             self._escape_header = kwargs["escape_header"]
+452.         else:
+453.             self._escape_header = True
+454. 
+455.         self._column_specific_args()
+456. 
+457.         self._min_table_width = kwargs["min_table_width"] or None
+458.         self._max_table_width = kwargs["max_table_width"] or None
+459.         if kwargs["padding_width"] is None:
+460.             self._padding_width = 1
+461.         else:
+462.             self._padding_width = kwargs["padding_width"]
+463.         self._left_padding_width = kwargs["left_padding_width"] or None
+464.         self._right_padding_width = kwargs["right_padding_width"] or None
+465. 
+466.         self._vertical_char = kwargs["vertical_char"] or "|"
+467.         self._horizontal_char = kwargs["horizontal_char"] or "-"
+468.         self._horizontal_align_char = kwargs["horizontal_align_char"]
+469.         self._header_horizontal_char = kwargs["header_horizontal_char"]
+470.         self._junction_char = kwargs["junction_char"] or "+"
+471.         self._top_junction_char = kwargs["top_junction_char"]
+472.         self._bottom_junction_char = kwargs["bottom_junction_char"]
+473.         self._right_junction_char = kwargs["right_junction_char"]
+474.         self._left_junction_char = kwargs["left_junction_char"]
+475.         self._top_right_junction_char = kwargs["top_right_junction_char"]
+476.         self._top_left_junction_char = kwargs["top_left_junction_char"]
+477.         self._bottom_right_junction_char = kwargs["bottom_right_junction_char"]
+478.         self._bottom_left_junction_char = kwargs["bottom_left_junction_char"]
+479. 
+480.         if kwargs["print_empty"] in (True, False):
+481.             self._print_empty = kwargs["print_empty"]
+482.         else:
+483.             self._print_empty = True
+484.         if kwargs["oldsortslice"] in (True, False):
+485.             self._oldsortslice = kwargs["oldsortslice"]
+486.         else:
+487.             self._oldsortslice = False
+488.         self._format = kwargs["format"] or False
+489.         self._xhtml = kwargs["xhtml"] or False
+490.         self._attributes = kwargs["attributes"] or {}
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 1750-1850)
+
+<details>
+<summary>101 lines</summary>
+
+```
+1750.     # PRESET STYLE LOGIC         #
+1751.     ##############################
+1752. 
+1753.     def set_style(self, style: TableStyle) -> None:
+1754.         self._set_default_style()
+1755.         self._style = style
+1756.         if style == TableStyle.MSWORD_FRIENDLY:
+1757.             self._set_msword_style()
+1758.         elif style == TableStyle.PLAIN_COLUMNS:
+1759.             self._set_columns_style()
+1760.         elif style == TableStyle.MARKDOWN:
+1761.             self._set_markdown_style()
+1762.         elif style == TableStyle.ORGMODE:
+1763.             self._set_orgmode_style()
+1764.         elif style == TableStyle.DOUBLE_BORDER:
+1765.             self._set_double_border_style()
+1766.         elif style == TableStyle.SINGLE_BORDER:
+1767.             self._set_single_border_style()
+1768.         elif style == TableStyle.RST:
+1769.             self._set_rst_style()
+1770.         elif style == TableStyle.RANDOM:
+1771.             self._set_random_style()
+1772.         elif style != TableStyle.DEFAULT:
+1773.             msg = "Invalid pre-set style"
+1774.             raise ValueError(msg)
+1775. 
+1776.     def _set_orgmode_style(self) -> None:
+1777.         self.orgmode = True
+1778. 
+1779.     def _set_markdown_style(self) -> None:
+1780.         self.header = True
+1781.         self.border = True
+1782.         self._hrules = HRuleStyle.HEADER
+1783.         self.padding_width = 1
+1784.         self.left_padding_width = 1
+1785.         self.right_padding_width = 1
+1786.         self.vertical_char = "|"
+1787.         self.junction_char = "|"
+1788.         self._horizontal_align_char = ":"
+1789. 
+1790.     def _set_rst_style(self) -> None:
+1791.         self.header = True
+1792.         self.border = True
+1793.         self._hrules = HRuleStyle.ALL
+1794.         self.padding_width = 1
+1795.         self.left_padding_width = 1
+1796.         self.right_padding_width = 1
+1797.         self.vertical_char = "|"
+1798.         self.junction_char = "+"
+1799.         self.horizontal_char = "-"
+1800.         self._horizontal_align_char = None
+1801.         self.header_horizontal_char = "="
+1802. 
+1803.     def _set_default_style(self) -> None:
+1804.         self.header = True
+1805.         self.border = True
+1806.         self._hrules = HRuleStyle.FRAME
+1807.         self._vrules = VRuleStyle.ALL
+1808.         self.padding_width = 1
+1809.         self.left_padding_width = 1
+1810.         self.right_padding_width = 1
+1811.         self.vertical_char = "|"
+1812.         self.horizontal_char = "-"
+1813.         self._horizontal_align_char = None
+1814.         self.header_horizontal_char = None
+1815.         self.junction_char = "+"
+1816.         self._top_junction_char = None
+1817.         self._bottom_junction_char = None
+1818.         self._right_junction_char = None
+1819.         self._left_junction_char = None
+1820.         self._top_right_junction_char = None
+1821.         self._top_left_junction_char = None
+1822.         self._bottom_right_junction_char = None
+1823.         self._bottom_left_junction_char = None
+1824. 
+1825.     def _set_msword_style(self) -> None:
+1826.         self.header = True
+1827.         self.border = True
+1828.         self._hrules = HRuleStyle.NONE
+1829.         self.padding_width = 1
+1830.         self.left_padding_width = 1
+1831.         self.right_padding_width = 1
+1832.         self.vertical_char = "|"
+1833. 
+1834.     def _set_columns_style(self) -> None:
+1835.         self.header = True
+1836.         self.border = False
+1837.         self.padding_width = 1
+1838.         self.left_padding_width = 0
+1839.         self.right_padding_width = 8
+1840. 
+1841.     def _set_double_border_style(self) -> None:
+1842.         self.horizontal_char = "═"
+1843.         self.vertical_char = "║"
+1844.         self.junction_char = "╬"
+1845.         self.top_junction_char = "╦"
+1846.         self.bottom_junction_char = "╩"
+1847.         self.right_junction_char = "╣"
+1848.         self.left_junction_char = "╠"
+1849.         self.top_right_junction_char = "╗"
+1850.         self.top_left_junction_char = "╔"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 2160-2185)
+
+<details>
+<summary>26 lines</summary>
+
+```
+2160.                 # Grow widths in proportion
+2161.                 scale = 1.0 * min_width / content_width
+2162.                 widths = [int(w * scale) for w in widths]
+2163.                 if sum(widths) < min_width:
+2164.                     widths[-1] += min_width - sum(widths)
+2165.                 self._widths = widths
+2166. 
+2167.     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+2168.         if options["left_padding_width"]:
+2169.             lpad = options["left_padding_width"]
+2170.         else:
+2171.             lpad = options["padding_width"]
+2172.         if options["right_padding_width"]:
+2173.             rpad = options["right_padding_width"]
+2174.         else:
+2175.             rpad = options["padding_width"]
+2176.         return lpad, rpad
+2177. 
+2178.     def _get_rows(self, options: OptionsType) -> list[RowType]:
+2179.         """Return only those data rows that should be printed, based on slicing and
+2180.         sorting.
+2181. 
+2182.         Arguments:
+2183. 
+2184.         options - dictionary of option settings."""
+2185.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 1370-1420)
+
+<details>
+<summary>51 lines</summary>
+
+```
+1370.             msg = "The custom_format property need to be a dictionary or callable"
+1371.             raise TypeError(msg)
+1372. 
+1373.     @property
+1374.     def padding_width(self) -> int:
+1375.         """The number of empty spaces between a column's edge and its content
+1376. 
+1377.         Arguments:
+1378. 
+1379.         padding_width - number of spaces, must be a positive integer"""
+1380.         return self._padding_width
+1381. 
+1382.     @padding_width.setter
+1383.     def padding_width(self, val: int) -> None:
+1384.         self._validate_option("padding_width", val)
+1385.         self._padding_width = val
+1386. 
+1387.     @property
+1388.     def left_padding_width(self) -> int | None:
+1389.         """The number of empty spaces between a column's left edge and its content
+1390. 
+1391.         Arguments:
+1392. 
+1393.         left_padding - number of spaces, must be a positive integer"""
+1394.         return self._left_padding_width
+1395. 
+1396.     @left_padding_width.setter
+1397.     def left_padding_width(self, val: int) -> None:
+1398.         self._validate_option("left_padding_width", val)
+1399.         self._left_padding_width = val
+1400. 
+1401.     @property
+1402.     def right_padding_width(self) -> int | None:
+1403.         """The number of empty spaces between a column's right edge and its content
+1404. 
+1405.         Arguments:
+1406. 
+1407.         right_padding - number of spaces, must be a positive integer"""
+1408.         return self._right_padding_width
+1409. 
+1410.     @right_padding_width.setter
+1411.     def right_padding_width(self, val: int) -> None:
+1412.         self._validate_option("right_padding_width", val)
+1413.         self._right_padding_width = val
+1414. 
+1415.     @property
+1416.     def vertical_char(self) -> str:
+1417.         """The character used when printing table borders to draw vertical lines
+1418. 
+1419.         Arguments:
+1420.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+The bug is narrower than it first looked: both construction-time option handling and render-time padding resolution currently collapse `0` into “not set.” I’m running the style-focused tests now before patching so I can keep the fix surgical.
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `bash`
+
+**Run targeted style tests in container**
+
+$ docker exec bugbash-f6a6f141 bash -lc 'cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs'
+
+<details>
+<summary>168 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] FAILED
+
+=================================== FAILURES ===================================
+_____________________ TestStyle.test_style[PLAIN_COLUMNS] ______________________
+
+self = <test_style.TestStyle object at 0x7ad99f2d4730>
+helper_table =                       Table Caption                            
+           Field 1         Field 2         Field 3    ... 
+ 4         value 4          value5          value6        
+ 7         value 7          value8          value9        
+style = <TableStyle.PLAIN_COLUMNS: 12>
+expected = '\nTable Caption                           \n         Field 1        Field 2        Field 3        \n1        value 1 ...lue3        \n4        value 4         value5         value6        \n7        value 7         value8         value9\n'
+
+        @pytest.mark.parametrize(
+            "style, expected",
+            [
+                pytest.param(
+                    TableStyle.DEFAULT,
+                    """
+    +---------------------------------+
+    |          Table Caption          |
+    +---+---------+---------+---------+
+    |   | Field 1 | Field 2 | Field 3 |
+    +---+---------+---------+---------+
+    | 1 | value 1 |  value2 |  value3 |
+    | 4 | value 4 |  value5 |  value6 |
+    | 7 | value 7 |  value8 |  value9 |
+    +---+---------+---------+---------+
+    """,
+                    id="DEFAULT",
+                ),
+                pytest.param(
+                    TableStyle.MARKDOWN,  # TODO fix
+                    """
+    **Table Caption**
+    
+    |     | Field 1 | Field 2 | Field 3 |
+    | :-: | :-----: | :-----: | :-----: |
+    |  1  | value 1 |  value2 |  value3 |
+    |  4  | value 4 |  value5 |  value6 |
+    |  7  | value 7 |  value8 |  value9 |
+    """.strip(),
+                    id="MARKDOWN",
+                ),
+                pytest.param(
+                    TableStyle.MSWORD_FRIENDLY,
+                    """
+    +---------------------------------+
+    |          Table Caption          |
+    |   | Field 1 | Field 2 | Field 3 |
+    | 1 | value 1 |  value2 |  value3 |
+    | 4 | value 4 |  value5 |  value6 |
+    | 7 | value 7 |  value8 |  value9 |
+    """,
+                    id="MSWORD_FRIENDLY",
+                ),
+                pytest.param(
+                    TableStyle.ORGMODE,
+                    """
+    |---------------------------------|
+    |          Table Caption          |
+    |---+---------+---------+---------|
+    |   | Field 1 | Field 2 | Field 3 |
+    |---+---------+---------+---------|
+    | 1 | value 1 |  value2 |  value3 |
+    | 4 | value 4 |  value5 |  value6 |
+    | 7 | value 7 |  value8 |  value9 |
+    |---+---------+---------+---------|
+    """,
+                    id="ORGMODE",
+                ),
+                pytest.param(
+                    TableStyle.PLAIN_COLUMNS,
+                    """
+    Table Caption
+             Field 1        Field 2        Field 3
+    1        value 1         value2         value3
+    4        value 4         value5         value6
+    7        value 7         value8         value9
+    """,  # noqa: W291
+                    id="PLAIN_COLUMNS",
+                ),
+                pytest.param(
+                    TableStyle.RANDOM,
+                    """
+    '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+    %               Table Caption           %
+    '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+    %    1     value 1     value2     value3%
+    %    4     value 4     value5     value6%
+    %    7     value 7     value8     value9%
+    '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+    """,
+                    id="RANDOM",
+                ),
+                pytest.param(
+                    TableStyle.DOUBLE_BORDER,
+                    """
+    ╔═════════════════════════════════╗
+    ║          Table Caption          ║
+    ╠═══╦═════════╦═════════╦═════════╣
+    ║   ║ Field 1 ║ Field 2 ║ Field 3 ║
+    ╠═══╬═════════╬═════════╬═════════╣
+    ║ 1 ║ value 1 ║  value2 ║  value3 ║
+    ║ 4 ║ value 4 ║  value5 ║  value6 ║
+    ║ 7 ║ value 7 ║  value8 ║  value9 ║
+    ╚═══╩═════════╩═════════╩═════════╝
+    """,
+                ),
+                pytest.param(
+                    TableStyle.SINGLE_BORDER,
+                    """
+    ┌─────────────────────────────────┐
+    │          Table Caption          │
+    ├───┬─────────┬─────────┬─────────┤
+    │   │ Field 1 │ Field 2 │ Field 3 │
+    ├───┼─────────┼─────────┼─────────┤
+    │ 1 │ value 1 │  value2 │  value3 │
+    │ 4 │ value 4 │  value5 │  value6 │
+    │ 7 │ value 7 │  value8 │  value9 │
+    └───┴─────────┴─────────┴─────────┘
+    """,
+                ),
+                pytest.param(
+                    TableStyle.RST,
+                    """
+    +---------------------------------+
+    |          Table Caption          |
+    +---+---------+---------+---------+
+    |   | Field 1 | Field 2 | Field 3 |
+    +===+=========+=========+=========+
+    | 1 | value 1 |  value2 |  value3 |
+    +---+---------+---------+---------+
+    | 4 | value 4 |  value5 |  value6 |
+    +---+---------+---------+---------+
+    | 7 | value 7 |  value8 |  value9 |
+    +---+---------+---------+---------+
+    """,
+                    id="RST",
+                ),
+            ],
+        )
+        def test_style(
+            self, helper_table: PrettyTable, style: TableStyle, expected: str
+        ) -> None:
+            random.seed(1234)
+            helper_table.title = "Table Caption"
+            helper_table.set_style(style)
+>           assert helper_table.get_string().strip() == expected.strip()
+E           AssertionError: assert 'Table Captio...       value9' == 'Table Captio...       value9'
+E             
+E             - Table Caption                           
+E             + Table Caption                            
+E             ?                                         +
+E             -          Field 1        Field 2        Field 3        
+E             +            Field 1         Field 2         Field 3        
+E             ? ++                +               +...
+E             
+E             ...Full output truncated (9 lines hidden), use '-vv' to show
+
+tests/test_style.py:290: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] - AssertionE...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.09s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "left_padding_width\\]|right_padding_width\\]|padding_width\\]|or None|if options\\[\"left_padding_width\"\\]|if options\\[\"right_padding_width\"\\]",
+  "path": "/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 2,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>17 lines</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:266:            ("cap", "title", "upper", "lower" or None)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:413:        self._title = kwargs["title"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:415:        self._end = kwargs["end"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:416:        self._fields = kwargs["fields"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:426:        self._header_style = kwargs["header_style"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:438:        self._sortby = kwargs["sortby"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:457:        self._min_table_width = kwargs["min_table_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:458:        self._max_table_width = kwargs["max_table_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:463:        self._left_padding_width = kwargs["left_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:464:        self._right_padding_width = kwargs["right_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:680:            msg = "Replacement for None value must be a string if being supplied."
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:687:            msg = "Invalid header style, use cap, title, upper, lower or None"
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:834:        val - The alternative representation to be used for None values
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1194:            ("cap", "title", "upper", "lower" or None)"""
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1467:        separator, or None to use the same as horizontal_char"""
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2168:        if options["left_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2172:        if options["right_padding_width"]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _validate_option|left_padding_width|right_padding_width",
+  "path": "/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 2,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>45 lines</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:157:    left_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:158:    right_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:223:    _left_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:224:    _right_padding_width: int | None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:283:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:284:        right_padding_width - number of spaces on right hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:343:            "left_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:344:            "right_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:463:        self._left_padding_width = kwargs["left_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:464:        self._right_padding_width = kwargs["right_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:574:    def _validate_option(self, option, val) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:587:            "left_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:588:            "right_padding_width",
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1388:    def left_padding_width(self) -> int | None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1394:        return self._left_padding_width
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1396:    @left_padding_width.setter
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1397:    def left_padding_width(self, val: int) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1398:        self._validate_option("left_padding_width", val)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1399:        self._left_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1402:    def right_padding_width(self) -> int | None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1408:        return self._right_padding_width
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1410:    @right_padding_width.setter
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1411:    def right_padding_width(self, val: int) -> None:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1412:        self._validate_option("right_padding_width", val)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1413:        self._right_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1784:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1785:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1795:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1796:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1809:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1810:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1830:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1831:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1838:        self.left_padding_width = 0
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1839:        self.right_padding_width = 8
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1875:        self.left_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1876:        self.right_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2168:        if options["left_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2169:            lpad = options["left_padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2172:        if options["right_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2173:            rpad = options["right_padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2261:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2262:        right_padding_width - number of spaces on right hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2733:        left_padding_width - number of spaces on left hand side of column data
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2734:        right_padding_width - number of spaces on right hand side of column data
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 560-630)
+
+<details>
+<summary>71 lines</summary>
+
+```
+560. 
+561.     ##############################
+562.     # ATTRIBUTE VALIDATORS       #
+563.     ##############################
+564. 
+565.     # The method _validate_option is all that should be used elsewhere in the code base
+566.     # to validate options. It will call the appropriate validation method for that
+567.     # option. The individual validation methods should never need to be called directly
+568.     # (although nothing bad will happen if they *are*).
+569.     # Validation happens in TWO places.
+570.     # Firstly, in the property setters defined in the ATTRIBUTE MANAGEMENT section.
+571.     # Secondly, in the _get_options method, where keyword arguments are mixed with
+572.     # persistent settings
+573. 
+574.     def _validate_option(self, option, val) -> None:
+575.         if option == "field_names":
+576.             self._validate_field_names(val)
+577.         elif option == "none_format":
+578.             self._validate_none_format(val)
+579.         elif option in (
+580.             "start",
+581.             "end",
+582.             "max_width",
+583.             "min_width",
+584.             "min_table_width",
+585.             "max_table_width",
+586.             "padding_width",
+587.             "left_padding_width",
+588.             "right_padding_width",
+589.         ):
+590.             self._validate_nonnegative_int(option, val)
+591.         elif option == "sortby":
+592.             self._validate_field_name(option, val)
+593.         elif option in ("sort_key", "row_filter"):
+594.             self._validate_function(option, val)
+595.         elif option == "hrules":
+596.             self._validate_hrules(option, val)
+597.         elif option == "vrules":
+598.             self._validate_vrules(option, val)
+599.         elif option == "fields":
+600.             self._validate_all_field_names(option, val)
+601.         elif option in (
+602.             "header",
+603.             "use_header_width",
+604.             "border",
+605.             "preserve_internal_border",
+606.             "reversesort",
+607.             "xhtml",
+608.             "format",
+609.             "print_empty",
+610.             "oldsortslice",
+611.             "escape_header",
+612.             "escape_data",
+613.             "break_on_hyphens",
+614.         ):
+615.             self._validate_true_or_false(option, val)
+616.         elif option == "header_style":
+617.             self._validate_header_style(val)
+618.         elif option == "int_format":
+619.             self._validate_int_format(option, val)
+620.         elif option == "float_format":
+621.             self._validate_float_format(option, val)
+622.         elif option == "custom_format":
+623.             for k, formatter in val.items():
+624.                 self._validate_function(f"{option}.{k}", formatter)
+625.         elif option in (
+626.             "vertical_char",
+627.             "horizontal_char",
+628.             "horizontal_align_char",
+629.             "header_horizontal_char",
+630.             "junction_char",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "options\\[\"left_padding_width\"\\]|options\\[\"right_padding_width\"\\]|left_padding_width\\s*=|right_padding_width\\s*=|padding_width\\s*=",
+  "path": "/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 2,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>28 lines</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:460:            self._padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:462:            self._padding_width = kwargs["padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:463:        self._left_padding_width = kwargs["left_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:464:        self._right_padding_width = kwargs["right_padding_width"] or None
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1385:        self._padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1399:        self._left_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1413:        self._right_padding_width = val
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1783:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1784:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1785:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1794:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1795:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1796:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1808:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1809:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1810:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1829:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1830:        self.left_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1831:        self.right_padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1837:        self.padding_width = 1
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1838:        self.left_padding_width = 0
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1839:        self.right_padding_width = 8
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1875:        self.left_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:1876:        self.right_padding_width = random.randint(0, 5)
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2168:        if options["left_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2169:            lpad = options["left_padding_width"]
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2172:        if options["right_padding_width"]:
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py:2173:            rpad = options["right_padding_width"]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 330-380)
+
+<details>
+<summary>51 lines</summary>
+
+```
+330.             "reversesort",
+331.             "sort_key",
+332.             "row_filter",
+333.             "attributes",
+334.             "format",
+335.             "hrules",
+336.             "vrules",
+337.             "int_format",
+338.             "float_format",
+339.             "custom_format",
+340.             "min_table_width",
+341.             "max_table_width",
+342.             "padding_width",
+343.             "left_padding_width",
+344.             "right_padding_width",
+345.             "vertical_char",
+346.             "horizontal_char",
+347.             "horizontal_align_char",
+348.             "header_horizontal_char",
+349.             "junction_char",
+350.             "header_style",
+351.             "xhtml",
+352.             "print_empty",
+353.             "oldsortslice",
+354.             "top_junction_char",
+355.             "bottom_junction_char",
+356.             "right_junction_char",
+357.             "left_junction_char",
+358.             "top_right_junction_char",
+359.             "top_left_junction_char",
+360.             "bottom_right_junction_char",
+361.             "bottom_left_junction_char",
+362.             "align",
+363.             "valign",
+364.             "max_width",
+365.             "min_width",
+366.             "none_format",
+367.             "escape_header",
+368.             "escape_data",
+369.             "break_on_hyphens",
+370.             "title_align",
+371.             "padding_char",
+372.         ]
+373. 
+374.         self._none_format: dict[str, str | None] = ObservableDict()
+375.         self._none_format.callback = self._remove_custom_format_callback
+376. 
+377.         self._int_format: dict[str, str | None] = ObservableDict()
+378.         self._int_format.callback = self._remove_custom_format_callback
+379. 
+380.         self._float_format: dict[str, str | None] = ObservableDict()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py (lines 490-560)
+
+<details>
+<summary>71 lines</summary>
+
+```
+490.         self._attributes = kwargs["attributes"] or {}
+491.         if kwargs["break_on_hyphens"] in (True, False):
+492.             self._break_on_hyphens = kwargs["break_on_hyphens"]
+493.         else:
+494.             self._break_on_hyphens = True
+495. 
+496.         self._title_align: TitleAlignType = kwargs["title_align"] or "c"
+497.         self._padding_char = kwargs["padding_char"] or " "
+498. 
+499.     def _column_specific_args(self) -> None:
+500.         # Column specific arguments, use property.setters
+501.         for attr in (
+502.             "align",
+503.             "valign",
+504.             "max_width",
+505.             "min_width",
+506.             "int_format",
+507.             "float_format",
+508.             "custom_format",
+509.             "none_format",
+510.         ):
+511.             setattr(
+512.                 self, attr, (self._kwargs[attr] or {}) if attr in self._kwargs else {}
+513.             )
+514. 
+515.     def _justify(self, text: str, width: int, align: AlignType) -> str:
+516.         import wcwidth
+517. 
+518.         if align == "l":
+519.             return wcwidth.ljust(text, width)
+520.         elif align == "r":
+521.             return wcwidth.rjust(text, width)
+522.         else:
+523.             return wcwidth.center(text, width)
+524. 
+525.     def __getattr__(self, name):
+526.         if name == "rowcount":
+527.             return len(self._rows)
+528.         elif name == "colcount":
+529.             return len(self._field_names)
+530.         else:
+531.             raise AttributeError(name)
+532. 
+533.     def __getitem__(self, index: int | slice) -> PrettyTable:
+534.         new = PrettyTable()
+535.         new.field_names = self.field_names
+536.         for attr in self._options:
+537.             setattr(new, f"_{attr}", getattr(self, f"_{attr}"))
+538.         if isinstance(index, slice):
+539.             for row in self._rows[index]:
+540.                 new.add_row(row)
+541.         elif isinstance(index, int):
+542.             new.add_row(self._rows[index])
+543.         else:
+544.             msg = f"Index {index} is invalid, must be an integer or slice"
+545.             raise IndexError(msg)
+546.         return new
+547. 
+548.     def __str__(self) -> str:
+549.         return self.get_string()
+550. 
+551.     def __repr__(self) -> str:
+552.         return self.get_string()
+553. 
+554.     def _repr_html_(self) -> str:
+555.         """
+556.         Returns get_html_string value by default
+557.         as the repr call in Jupyter notebook environment
+558.         """
+559.         return self.get_html_string()
+560.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed the fix to two truthiness checks. The patch will preserve explicit zero-width padding both when a table is configured and when it’s rendered.
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py\n@@\n-        self._left_padding_width = kwargs[\"left_padding_width\"] or None\n-        self._right_padding_width = kwargs[\"right_padding_width\"] or None\n+        if kwargs[\"left_padding_width\"] is None:\n+            self._left_padding_width = None\n+        else:\n+            self._left_padding_width = kwargs[\"left_padding_width\"]\n+        if kwargs[\"right_padding_width\"] is None:\n+            self._right_padding_width = None\n+        else:\n+            self._right_padding_width = kwargs[\"right_padding_width\"]\n@@\n     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:\n-        if options[\"left_padding_width\"]:\n+        if options[\"left_padding_width\"] is not None:\n             lpad = options[\"left_padding_width\"]\n         else:\n             lpad = options[\"padding_width\"]\n-        if options[\"right_padding_width\"]:\n+        if options[\"right_padding_width\"] is not None:\n             rpad = options[\"right_padding_width\"]\n         else:\n             rpad = options[\"padding_width\"]\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `bash`
+
+**Re-run targeted style tests**
+
+$ docker exec bugbash-f6a6f141 bash -lc 'cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] PASSED
+tests/test_style.py::TestStyle::test_style[RANDOM] PASSED
+tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] PASSED
+tests/test_style.py::TestStyle::test_style_reset[RANDOM] PASSED
+
+============================== 4 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/pyproject.toml.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/pyproject.toml (lines 1-220)
+
+<details>
+<summary>101 lines</summary>
+
+```
+1. [build-system]
+2. build-backend = "hatchling.build"
+3. requires = [
+4.   "hatch-vcs",
+5.   "hatchling>=1.27",
+6. ]
+7. 
+8. [project]
+9. name = "prettytable"
+10. description = "A simple Python library for easily displaying tabular data in a visually appealing ASCII table format"
+11. readme = "README.md"
+12. license = "BSD-3-Clause"
+13. license-files = [ "LICENSE" ]
+14. maintainers = [ { name = "Hugo van Kemenade" } ]
+15. authors = [ { name = "Luke Maurits", email = "luke@maurits.id.au" } ]
+16. requires-python = ">=3.10"
+17. classifiers = [
+18.   "Programming Language :: Python",
+19.   "Programming Language :: Python :: 3 :: Only",
+20.   "Programming Language :: Python :: 3.10",
+21.   "Programming Language :: Python :: 3.11",
+22.   "Programming Language :: Python :: 3.12",
+23.   "Programming Language :: Python :: 3.13",
+24.   "Programming Language :: Python :: 3.14",
+25.   "Programming Language :: Python :: 3.15",
+26.   "Programming Language :: Python :: Implementation :: CPython",
+27.   "Programming Language :: Python :: Implementation :: PyPy",
+28.   "Topic :: Text Processing",
+29.   "Typing :: Typed",
+30. ]
+31. dynamic = [ "version" ]
+32. dependencies = [
+33.   "wcwidth>=0.3.5",
+34. ]
+35. optional-dependencies.tests = [
+36.   "pytest>=9",
+37.   "pytest-cov",
+38.   "pytest-lazy-fixtures",
+39. ]
+40. urls.Changelog = "https://github.com/prettytable/prettytable/releases"
+41. urls.Funding = "https://tidelift.com/subscription/pkg/pypi-prettytable?utm_source=pypi-prettytable&utm_medium=pypi"
+42. urls.Homepage = "https://github.com/prettytable/prettytable"
+43. urls.Source = "https://github.com/prettytable/prettytable"
+44. 
+45. [tool.hatch]
+46. version.source = "vcs"
+47. version.raw-options.local_scheme = "no-local-version"
+48. build.hooks.vcs.version-file = "src/prettytable/_version.py"
+49. 
+50. [tool.ruff]
+51. fix = true
+52. lint.extend-select = [
+53.   "C4",     # flake8-comprehensions
+54.   "EM",     # flake8-errmsg
+55.   "I",      # isort
+56.   "ICN",    # flake8-import-conventions
+57.   "ISC",    # flake8-implicit-str-concat
+58.   "LOG",    # flake8-logging
+59.   "PERF",   # Perflint
+60.   "PGH",    # pygrep-hooks
+61.   "PIE",    # flake8-pie
+62.   "PYI",    # flake8-pyi
+63.   "RUF022", # unsorted-dunder-all
+64.   "RUF100", # unused noqa (yesqa)
+65.   "UP",     # pyupgrade
+66.   "W",      # pycodestyle warnings
+67.   "YTT",    # flake8-2020
+68. ]
+69. lint.ignore = [
+70.   "PIE790", # flake8-pie: unnecessary-placeholder
+71. ]
+72. lint.flake8-import-conventions.aliases.datetime = "dt"
+73. lint.flake8-import-conventions.banned-from = [ "datetime" ]
+74. lint.isort.known-first-party = [ "prettytable" ]
+75. lint.isort.required-imports = [ "from __future__ import annotations" ]
+76. 
+77. [tool.pyproject-fmt]
+78. max_supported_python = "3.15"
+79. 
+80. [tool.mypy]
+81. python_version = "3.10"
+82. pretty = true
+83. disallow_any_generics = true
+84. enable_error_code = "ignore-without-code"
+85. extra_checks = true
+86. follow_imports = "silent"
+87. warn_redundant_casts = true
+88. warn_unused_ignores = true
+89. 
+90. [tool.pytest]
+91. minversion = "9.0"
+92. testpaths = [ "tests" ]
+93. filterwarnings = [
+94.   "error",
+95. ]
+96. 
+97. [tool.coverage]
+98. run.omit = [
+99.   "**/__main__.py",
+100. ]
+101.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/tox.ini.**
+
+/tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo/tox.ini
+
+<details>
+<summary>35 lines</summary>
+
+```
+1. [tox]
+2. requires =
+3.     tox>=4.2
+4. env_list =
+5.     lint
+6.     mypy
+7.     py{py3, 315, 314, 313, 312, 311, 310, 315t, 314t, 313t}
+8. 
+9. [testenv]
+10. extras =
+11.     tests
+12. pass_env =
+13.     FORCE_COLOR
+14. commands =
+15.     {envpython} -m pytest \
+16.       --cov prettytable \
+17.       --cov tests \
+18.       --cov-report html \
+19.       --cov-report term \
+20.       --cov-report xml \
+21.       {posargs}
+22. 
+23. [testenv:lint]
+24. skip_install = true
+25. deps =
+26.     prek
+27. commands =
+28.     prek run --all-files --show-diff-on-failure
+29. 
+30. [testenv:mypy]
+31. deps =
+32.     -r requirements-mypy.txt
+33. commands =
+34.     mypy . {posargs}
+35.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### 💬 Copilot
+
+The targeted regression is fixed. I’m doing one broader pass now—full test suite plus the repo’s configured lint/type checks—before I print the final diff.
+
+---
+
+<sub>⏱️ 1m 14s</sub>
+
+### ✅ `bash`
+
+**Run full pytest suite in container**
+
+$ docker exec bugbash-f6a6f141 bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+..............................................                           [100%]
+334 passed in 0.60s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `bash`
+
+**Run configured lint checks in container**
+
+$ docker exec bugbash-f6a6f141 bash -lc 'cd /repo && prek run --all-files --show-diff-on-failure'
+
+```
+bash: line 1: prek: command not found
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Run mypy in container**
+
+$ docker exec bugbash-f6a6f141 bash -lc 'cd /repo && mypy .'
+
+```
+Success: no issues found in 16 source files
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo && git --no-pager diff
+
+<details>
+<summary>34 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index b005ff0..80a1d5d 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -460,8 +460,14 @@ class PrettyTable:
+             self._padding_width = 1
+         else:
+             self._padding_width = kwargs["padding_width"]
+-        self._left_padding_width = kwargs["left_padding_width"] or None
+-        self._right_padding_width = kwargs["right_padding_width"] or None
++        if kwargs["left_padding_width"] is None:
++            self._left_padding_width = None
++        else:
++            self._left_padding_width = kwargs["left_padding_width"]
++        if kwargs["right_padding_width"] is None:
++            self._right_padding_width = None
++        else:
++            self._right_padding_width = kwargs["right_padding_width"]
+ 
+         self._vertical_char = kwargs["vertical_char"] or "|"
+         self._horizontal_char = kwargs["horizontal_char"] or "-"
+@@ -2165,11 +2171,11 @@ class PrettyTable:
+                 self._widths = widths
+ 
+     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+-        if options["left_padding_width"]:
++        if options["left_padding_width"] is not None:
+             lpad = options["left_padding_width"]
+         else:
+             lpad = options["padding_width"]
+-        if options["right_padding_width"]:
++        if options["right_padding_width"] is not None:
+             rpad = options["right_padding_width"]
+         else:
+             rpad = options["padding_width"]
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### ✅ `bash`
+
+**Check final worktree state**
+
+$ cd /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_gpt-5.4_a0m9i_57/repo && git --no-pager status --short
+
+```
+M src/prettytable/prettytable.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 26s</sub>
+
+### 💬 Copilot
+
+Fixed the `PLAIN_COLUMNS` regression in `src/prettytable/prettytable.py` by preserving explicit `0` padding values instead of treating them as unset.
+
+The root cause was two truthiness checks:
+- constructor setup converted `left_padding_width=0` / `right_padding_width=0` to `None`
+- `_get_padding_widths()` treated `0` as false and fell back to `padding_width`
+
+The patch switches both sites to `is None` / `is not None`, so `PLAIN_COLUMNS` keeps its intended zero left padding and column alignment matches previous releases.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

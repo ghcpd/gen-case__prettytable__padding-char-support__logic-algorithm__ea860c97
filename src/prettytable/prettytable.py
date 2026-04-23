@@ -460,8 +460,14 @@ class PrettyTable:
             self._padding_width = 1
         else:
             self._padding_width = kwargs["padding_width"]
-        self._left_padding_width = kwargs["left_padding_width"] or None
-        self._right_padding_width = kwargs["right_padding_width"] or None
+        if kwargs["left_padding_width"] is None:
+            self._left_padding_width = None
+        else:
+            self._left_padding_width = kwargs["left_padding_width"]
+        if kwargs["right_padding_width"] is None:
+            self._right_padding_width = None
+        else:
+            self._right_padding_width = kwargs["right_padding_width"]
 
         self._vertical_char = kwargs["vertical_char"] or "|"
         self._horizontal_char = kwargs["horizontal_char"] or "-"
@@ -2165,11 +2171,11 @@ class PrettyTable:
                 self._widths = widths
 
     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
-        if options["left_padding_width"]:
+        if options["left_padding_width"] is not None:
             lpad = options["left_padding_width"]
         else:
             lpad = options["padding_width"]
-        if options["right_padding_width"]:
+        if options["right_padding_width"] is not None:
             rpad = options["right_padding_width"]
         else:
             rpad = options["padding_width"]
