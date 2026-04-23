@@ -2165,11 +2165,11 @@ class PrettyTable:
                 self._widths = widths
 
     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
-        if options["left_padding_width"]:
+        if options["left_padding_width"] is not None:
             lpad = options["left_padding_width"]
         else:
             lpad = options["padding_width"]
-        if options["right_padding_width"]:
+        if options["right_padding_width"] is not None:
             rpad = options["right_padding_width"]
         else:
             rpad = options["padding_width"]
