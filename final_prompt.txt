@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_claude-sonnet-4.6_2csoeqhk/repo  (read & edit files here)
+- Docker container: bugbash-e1601f65  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Table columns shifted right after upgrading to latest version
+
+Hi, I just upgraded prettytable and noticed that tables using the PLAIN_COLUMNS style look different now. The data columns seem to have picked up extra whitespace on the left side that wasn't there before.
+
+I'm generating reports that get embedded into automated emails, and the layout is now slightly off compared to what it used to be. The columns are shifted to the right by what looks like one character each. My report-parsing scripts that rely on specific column positions are now breaking because everything is offset.
+
+I tried downgrading back to the previous version and the output goes back to normal, so it's definitely something that changed in the new release.
+
+I haven't changed any of my code - I just create a table, set it to the plain columns style, add some rows, and print it. Nothing fancy.
+
+I wonder if maybe a dependency update changed how character widths are calculated? Or maybe there was some change to the default spacing configuration? I'm running Python 3.11 on Ubuntu 22.04 if that matters.
+
+This is kind of a blocker for me since our downstream tooling expects a specific layout for the plain-columns format. Would appreciate any pointers on what might have changed.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-e1601f65 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_claude-sonnet-4.6_2csoeqhk/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-e1601f65 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_claude-sonnet-4.6_2csoeqhk/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_claude-sonnet-4.6_2csoeqhk/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-e1601f65 bash -c "cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style_reset[PLAIN_COLUMNS] tests/test_style.py::TestStyle::test_style_reset[RANDOM] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__padding-char-support__logic-algorithm__ea860c97_claude-sonnet-4.6_2csoeqhk/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
